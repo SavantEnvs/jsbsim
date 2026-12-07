@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- mayhem/test.sh known-answer check: trim the c172x in cruise, run 5 s with a
+     running engine and report the flight state through a notify event. -->
+<runscript name="c172x cruise">
+  <use aircraft="c172x" initialize="reset01"/>
+  <run start="0.0" end="5.01" dt="0.008333">
+    <event name="start engine">
+      <condition> simulation/sim-time-sec ge 0.0 </condition>
+      <set name="fcs/throttle-cmd-norm" value="0.8"/>
+      <set name="fcs/mixture-cmd-norm" value="0.87"/>
+      <set name="propulsion/magneto_cmd" value="3"/>
+      <set name="propulsion/starter_cmd" value="1"/>
+      <set name="propulsion/set-running" value="-1"/>
+    </event>
+    <event name="report">
+      <condition> simulation/sim-time-sec ge 5.0 </condition>
+      <notify>
+        <property>position/h-sl-ft</property>
+        <property>velocities/vc-kts</property>
+        <property>attitude/theta-deg</property>
+        <property>propulsion/engine/engine-rpm</property>
+        <property>propulsion/engine/thrust-lbs</property>
+        <property>aero/alpha-deg</property>
+      </notify>
+    </event>
+  </run>
+</runscript>

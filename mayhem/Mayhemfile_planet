@@ -1,0 +1,10 @@
+project: savantenvs/jsbsim
+target: planet
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/planet/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_planet
+    libfuzzer: true
+    timeout: 10
