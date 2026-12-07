@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- mayhem/test.sh known-answer check: drop the bundled "ball" for 10 s and
+     report its state through a notify event. -->
+<runscript name="ball drop">
+  <use aircraft="ball" initialize="reset01"/>
+  <run start="0.0" end="10.01" dt="0.008333">
+    <event name="report">
+      <condition> simulation/sim-time-sec ge 10.0 </condition>
+      <notify>
+        <property>position/h-sl-ft</property>
+        <property>velocities/v-down-fps</property>
+        <property>velocities/u-fps</property>
+        <property>position/lat-geod-deg</property>
+        <property>position/long-gc-deg</property>
+        <property>attitude/theta-deg</property>
+      </notify>
+    </event>
+  </run>
+</runscript>
