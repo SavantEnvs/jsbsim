@@ -1,0 +1,10 @@
+project: savantenvs/jsbsim
+target: initfile
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/initfile/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_initfile
+    libfuzzer: true
+    timeout: 10

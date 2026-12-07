@@ -1,0 +1,10 @@
+project: savantenvs/jsbsim
+target: thruster
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/thruster/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_thruster
+    libfuzzer: true
+    timeout: 10

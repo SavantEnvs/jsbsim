@@ -1,0 +1,6 @@
+    position/h-sl-ft = 11613.4
+    velocities/v-down-fps = -1.302
+    velocities/u-fps = 294.065
+    position/lat-geod-deg = 0.00808291
+    position/long-gc-deg = 90.0067
+    attitude/theta-deg = 40.0105
